@@ -76,6 +76,8 @@ _REDACT = {
     # redact() masks them by normalised name, and this is the belt to that
     # pass's braces.
     "app_id", "app_secret",
+    # An owner's IMAP filter keyword, which may hold a sender email address.
+    "imap_filter",
 }
 
 

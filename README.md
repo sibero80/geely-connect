@@ -682,6 +682,25 @@ at any time - no reinstall, no restart:
   default. Only worth setting if you have compared your own car against its own
   cluster; see [Outside temperature](#outside-temperature).
 - **Full exposure** of every raw field - see [above](#-full-exposure-optional).
+- **Automatic IMAP re-authentication** (original backend) - when you have Home
+  Assistant's built-in [IMAP integration](https://www.home-assistant.io/integrations/imap/)
+  configured, you can select that IMAP account in setup or under **Configure**
+  so Geely Connect requests and reads new 6-digit login codes automatically
+  whenever the session expires (falling back to Home Assistant's normal
+  re-authentication prompt after the configured number of retries).
+  - *Tip*: Keep forwarded Geely OTP emails unread in the folder your IMAP
+    entry watches (or add a dedicated IMAP entry watching your `geely` folder/label)
+    with default `imap_content` events enabled and `max_message_size` large
+    enough to contain the verification code (Home Assistant's default `2048`
+    bytes is usually enough for standard Geely OTP emails; increase to `4096`
+    if forwarded emails include long headers).
+  - *Filter & regex*: By default, messages must contain `"geely"` (case-insensitive)
+    in the sender, subject, body, or forwarding headers, and the first 6-digit
+    number after stripping HTML is used. Clear the filter if your IMAP entry
+    already watches a dedicated folder, or supply a custom regex if needed.
+  - *One session per account*: Enabling auto-reauth will reclaim the session on
+    the next poll after using the official Geely mobile app; pair it with
+    *Eco* or *Super Eco* polling if you use the mobile app regularly.
 
 ### Which entities appear
 

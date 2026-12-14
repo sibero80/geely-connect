@@ -16,7 +16,8 @@
           "email": "Email",
           "country_code": "Country",
           "pressure_unit": "Tire pressure unit",
-          "poll_mode": "Polling mode"
+          "poll_mode": "Polling mode",
+          "imap_entry_id": "IMAP account for automatic code retrieval (optional)"
         }
       },
       "code": {
@@ -62,7 +63,8 @@
       "invalid_credentials": "That email or password wasn't accepted. If your account is new to the new Geely app, open the app on your phone first and complete the setup there (it sets your password and links your vehicle), then try again.",
       "no_vehicles": "Login succeeded but no vehicles were found on this account. Open the new Geely app on your phone and make sure your vehicle is linked there, then try again.",
       "unknown": "Something went wrong. Check the logs.",
-      "eu_app_keys_required": "European app keys are missing or invalid. Put your own geely_eu_app_keys.json in the Home Assistant configuration directory, then try again. See docs/LOCAL-EU-KEYS.md."
+      "eu_app_keys_required": "European app keys are missing or invalid. Put your own geely_eu_app_keys.json in the Home Assistant configuration directory, then try again. See docs/LOCAL-EU-KEYS.md.",
+      "imap_code_timeout": "Automatic code retrieval via IMAP timed out or the code was rejected. Paste the 6-digit code manually."
     },
     "abort": {
       "already_configured": "This Geely vehicle is already set up.",
@@ -87,9 +89,16 @@
           "full_exposure": "Expose every raw field (adds ~180 diagnostic entities)",
           "battery_capacity_kwh": "Usable battery capacity (kWh) - 0 keeps Range At Full Charge on the car's own estimate",
           "exterior_temp_offset": "Exterior temperature offset (°C) - degrees added to Exterior Temperature, 0 by default",
-          "zeekr_enc_vin": "Vehicle token for the new platform (x-vin) - advanced. Usually derived automatically at setup; set this only to override it, or if your app build is not yet known"
+          "zeekr_enc_vin": "Vehicle token for the new platform (x-vin) - advanced. Usually derived automatically at setup; set this only to override it, or if your app build is not yet known",
+          "imap_entry_id": "IMAP account for automatic re-authentication (optional)",
+          "imap_reauth_retries": "Automatic IMAP re-authentication retries before prompting manually",
+          "imap_filter": "IMAP email filter keyword (matched against sender, subject or body; leave blank to match all messages in the IMAP folder)",
+          "imap_otp_regex": "OTP extraction regex (leave blank for default 6-digit code)"
         }
       }
+    },
+    "error": {
+      "invalid_regex": "Invalid regular expression."
     }
   },
   "issues": {

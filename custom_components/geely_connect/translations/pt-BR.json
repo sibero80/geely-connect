@@ -16,7 +16,8 @@
           "email": "E-mail",
           "country_code": "País",
           "pressure_unit": "Unidade de pressão dos pneus",
-          "poll_mode": "Modo de atualização (Polling)"
+          "poll_mode": "Modo de atualização (Polling)",
+          "imap_entry_id": "Conta IMAP para obtenção automática do código (opcional)"
         }
       },
       "code": {
@@ -62,7 +63,8 @@
       "invalid_credentials": "O e-mail ou a senha não foram aceitos. Se a sua conta é nova no aplicativo da Geely, abra primeiro o aplicativo no seu celular e conclua a configuração lá (onde você definirá sua senha e vinculará o veículo) e tente novamente.",
       "no_vehicles": "Login efetuado com sucesso, mas nenhum veículo foi encontrado nesta conta. Abra o novo aplicativo da Geely no seu celular e certifique-se de que seu veículo está vinculado, depois tente novamente.",
       "unknown": "Algo deu errado. Verifique os logs.",
-      "eu_app_keys_required": "As chaves do aplicativo europeu estão ausentes ou inválidas. Coloque seu próprio arquivo geely_eu_app_keys.json no diretório de configuração do Home Assistant e tente novamente. Consulte docs/LOCAL-EU-KEYS.md."
+      "eu_app_keys_required": "As chaves do aplicativo europeu estão ausentes ou inválidas. Coloque seu próprio arquivo geely_eu_app_keys.json no diretório de configuração do Home Assistant e tente novamente. Consulte docs/LOCAL-EU-KEYS.md.",
+      "imap_code_timeout": "A obtenção automática do código via IMAP expirou ou o código foi recusado. Cole o código de 6 dígitos manualmente."
     },
     "abort": {
       "already_configured": "Este veículo da Geely já está configurado.",
@@ -87,9 +89,16 @@
           "full_exposure": "Expor todos os campos brutos (adiciona ~180 entidades de diagnóstico)",
           "battery_capacity_kwh": "Capacidade útil da bateria (kWh) - 0 mantém Range At Full Charge na estimativa do próprio carro",
           "exterior_temp_offset": "Ajuste da temperatura externa (°C) - graus somados a Exterior Temperature, 0 por padrão",
-          "zeekr_enc_vin": "Token do veículo para a nova plataforma (x-vin) - avançado. Geralmente derivado automaticamente na configuração; defina isso apenas para substituí-lo ou se a versão (build) do seu aplicativo ainda não for suportada"
+          "zeekr_enc_vin": "Token do veículo para a nova plataforma (x-vin) - avançado. Geralmente derivado automaticamente na configuração; defina isso apenas para substituí-lo ou se a versão (build) do seu aplicativo ainda não for suportada",
+          "imap_entry_id": "Conta IMAP para reautenticação automática (opcional)",
+          "imap_reauth_retries": "Tentativas automáticas de reautenticação via IMAP antes de solicitar manualmente",
+          "imap_filter": "Palavra-chave de filtro de e-mail IMAP (buscada no remetente, assunto ou corpo; deixe em branco para todas as mensagens)",
+          "imap_otp_regex": "Expressão regular para extrair o código (deixe em branco para o padrão de 6 dígitos)"
         }
       }
+    },
+    "error": {
+      "invalid_regex": "Expressão regular inválida."
     }
   },
   "issues": {
